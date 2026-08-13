@@ -1,0 +1,11 @@
+{
+  "pages": {
+    "/": {
+      "title": "Tank Overview",
+      "viewPath": "Main"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom"
+  }
+}

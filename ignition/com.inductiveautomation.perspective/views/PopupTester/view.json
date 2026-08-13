@@ -1,0 +1,78 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 500
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "PumpFault1"
+        },
+        "position": {
+          "height": 61,
+          "width": 144,
+          "x": 53,
+          "y": 72
+        },
+        "propConfig": {
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]pump1_fault"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "text": "Pump 1 Fault"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "PumpFault2"
+        },
+        "position": {
+          "height": 61,
+          "width": 174,
+          "x": 52.99,
+          "y": 145.99
+        },
+        "propConfig": {
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]pump2_fault"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "text": "Pump 2 Fault"
+        },
+        "type": "ia.input.checkbox"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#7A7A7A"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

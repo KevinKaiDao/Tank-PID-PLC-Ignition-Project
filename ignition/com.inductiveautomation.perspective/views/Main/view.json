@@ -1,0 +1,2214 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 1280
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AccentBar"
+            },
+            "position": {
+              "height": 3,
+              "width": 1280
+            },
+            "props": {
+              "style": {
+                "background": "linear-gradient(90deg, #34D3EE 0%, #2F7FE0 42%, #0E1723 100%)",
+                "backgroundColor": "#34D3EE"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "height": 26,
+              "width": 620,
+              "x": 28,
+              "y": 16
+            },
+            "props": {
+              "style": {
+                "color": "#E6EFFA",
+                "fontSize": "19px",
+                "fontWeight": 600,
+                "letterSpacing": "1.6px",
+                "lineHeight": "26px"
+              },
+              "text": "WATER TANK — PID LEVEL CONTROL"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Subtitle"
+            },
+            "position": {
+              "height": 16,
+              "width": 620,
+              "x": 28,
+              "y": 44
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "10px",
+                "fontWeight": 500,
+                "letterSpacing": "2.2px",
+                "lineHeight": "16px"
+              },
+              "text": "CODESYS SOFT PLC  ·  OPC UA  ·  IGNITION PERSPECTIVE"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "CommsDot"
+            },
+            "position": {
+              "height": 10,
+              "width": 10,
+              "x": 1006,
+              "y": 33
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if(isGood({[default]tank_level}), \"#34D399\", \"#F87171\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "5px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "CommsLabel"
+            },
+            "position": {
+              "height": 24,
+              "width": 112,
+              "x": 1024,
+              "y": 26
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if(isGood({[default]tank_level}), \"PLC LINK OK\", \"PLC LINK LOST\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#7A93AE",
+                "fontSize": "11px",
+                "letterSpacing": "1.4px",
+                "lineHeight": "24px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "HeaderDivider"
+            },
+            "position": {
+              "height": 28,
+              "width": 1,
+              "x": 1150,
+              "y": 24
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#243248"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Clock"
+            },
+            "position": {
+              "height": 24,
+              "width": 86,
+              "x": 1166,
+              "y": 26
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "dateFormat(now(1000), \"HH:mm:ss\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#7A93AE",
+                "fontFamily": "monospace",
+                "fontSize": "13px",
+                "lineHeight": "24px",
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "height": 76,
+          "width": 1280
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#0E1723",
+            "borderBottom": "1px solid #1E2C40"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "CardTitle"
+            },
+            "position": {
+              "height": 18,
+              "width": 220,
+              "x": 20,
+              "y": 16
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "11px",
+                "fontWeight": 600,
+                "letterSpacing": "2.4px",
+                "lineHeight": "18px"
+              },
+              "text": "TANK LEVEL"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "LevelValue"
+            },
+            "position": {
+              "height": 50,
+              "width": 220,
+              "x": 20,
+              "y": 38
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({[default]tank_level}, \"0.0\") + \" %\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#E6EFFA",
+                "fontSize": "42px",
+                "fontWeight": 200,
+                "lineHeight": "50px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "SetpointEcho"
+            },
+            "position": {
+              "height": 22,
+              "width": 170,
+              "x": 230,
+              "y": 52
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"SETPOINT  \" + numberFormat({[default]mb_tank_level_setpoint}, \"0.0\") + \" %\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#34D3EE",
+                "fontSize": "12px",
+                "fontWeight": 600,
+                "letterSpacing": "1px",
+                "lineHeight": "22px",
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Scale100"
+            },
+            "position": {
+              "height": 16,
+              "width": 44,
+              "x": 64,
+              "y": 104
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "10px",
+                "lineHeight": "16px",
+                "textAlign": "right"
+              },
+              "text": "100"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Scale75"
+            },
+            "position": {
+              "height": 16,
+              "width": 44,
+              "x": 64,
+              "y": 189
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "10px",
+                "lineHeight": "16px",
+                "textAlign": "right"
+              },
+              "text": "75"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Scale50"
+            },
+            "position": {
+              "height": 16,
+              "width": 44,
+              "x": 64,
+              "y": 274
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "10px",
+                "lineHeight": "16px",
+                "textAlign": "right"
+              },
+              "text": "50"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Scale25"
+            },
+            "position": {
+              "height": 16,
+              "width": 44,
+              "x": 64,
+              "y": 359
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "10px",
+                "lineHeight": "16px",
+                "textAlign": "right"
+              },
+              "text": "25"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Scale0"
+            },
+            "position": {
+              "height": 16,
+              "width": 44,
+              "x": 64,
+              "y": 444
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "10px",
+                "lineHeight": "16px",
+                "textAlign": "right"
+              },
+              "text": "0"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Tick100"
+            },
+            "position": {
+              "height": 1,
+              "width": 12,
+              "x": 112,
+              "y": 112
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#2A3B52"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Tick75"
+            },
+            "position": {
+              "height": 1,
+              "width": 12,
+              "x": 112,
+              "y": 197
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#2A3B52"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Tick50"
+            },
+            "position": {
+              "height": 1,
+              "width": 12,
+              "x": 112,
+              "y": 282
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#2A3B52"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Tick25"
+            },
+            "position": {
+              "height": 1,
+              "width": 12,
+              "x": 112,
+              "y": 367
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#2A3B52"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Tick0"
+            },
+            "position": {
+              "height": 1,
+              "width": 12,
+              "x": 112,
+              "y": 452
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#2A3B52"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Surface"
+                    },
+                    "position": {
+                      "basis": "4px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "#9BE1FF"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Water"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(max(0, min(100, {[default]tank_level})), \"0.##\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "background": "linear-gradient(180deg, #4FC3F7 0%, #1E7FD4 55%, #0F4C8A 100%)",
+                    "backgroundColor": "#1E7FD4"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "TankShell"
+            },
+            "position": {
+              "height": 340,
+              "width": 190,
+              "x": 130,
+              "y": 112
+            },
+            "props": {
+              "direction": "column",
+              "justify": "flex-end",
+              "style": {
+                "backgroundColor": "#0A121C",
+                "border": "2px solid #2C3E56",
+                "borderRadius": "10px 10px 22px 22px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "SetpointMarker"
+            },
+            "position": {
+              "height": 2,
+              "width": 214,
+              "x": 118
+            },
+            "propConfig": {
+              "position.y": {
+                "binding": {
+                  "config": {
+                    "expression": "451 - (max(0, min(100, {[default]mb_tank_level_setpoint})) / 100 * 340)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderTop": "2px dashed #34D3EE"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "SetpointMarkerLabel"
+            },
+            "position": {
+              "height": 16,
+              "width": 70,
+              "x": 336
+            },
+            "propConfig": {
+              "position.y": {
+                "binding": {
+                  "config": {
+                    "expression": "443 - (max(0, min(100, {[default]mb_tank_level_setpoint})) / 100 * 340)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#34D3EE",
+                "fontSize": "10px",
+                "fontWeight": 700,
+                "letterSpacing": "1px",
+                "lineHeight": "16px"
+              },
+              "text": "SP"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "CardDivider"
+            },
+            "position": {
+              "height": 1,
+              "width": 380,
+              "x": 20,
+              "y": 468
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#1E2C40"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Deviation"
+            },
+            "position": {
+              "height": 16,
+              "width": 380,
+              "x": 20,
+              "y": 476
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"DEVIATION   \" + numberFormat({[default]mb_tank_level_setpoint} - {[default]tank_level}, \"+0.0;-0.0\") + \" %\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#7A93AE",
+                "fontSize": "11px",
+                "letterSpacing": "1.2px",
+                "lineHeight": "16px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "TankCard"
+        },
+        "position": {
+          "height": 496,
+          "width": 420,
+          "x": 28,
+          "y": 100
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#131C29",
+            "border": "1px solid #22314A",
+            "borderRadius": "10px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "CardTitle"
+            },
+            "position": {
+              "height": 18,
+              "width": 240,
+              "x": 20,
+              "y": 16
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "11px",
+                "fontWeight": 600,
+                "letterSpacing": "2.4px",
+                "lineHeight": "18px"
+              },
+              "text": "LEVEL SETPOINT"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "SetpointEntry"
+            },
+            "position": {
+              "height": 40,
+              "width": 220,
+              "x": 20,
+              "y": 46
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]mb_tank_level_setpoint"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "deferUpdates": true,
+              "format": "0.0",
+              "style": {
+                "backgroundColor": "#0A121C",
+                "border": "1px solid #2C3E56",
+                "borderRadius": "8px",
+                "color": "#E6EFFA",
+                "fontSize": "30px",
+                "fontWeight": 300,
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "EntryUnit"
+            },
+            "position": {
+              "height": 38,
+              "width": 60,
+              "x": 248,
+              "y": 46
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "26px",
+                "fontWeight": 300,
+                "lineHeight": "58px"
+              },
+              "text": "%"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "LoopStatus"
+            },
+            "position": {
+              "height": 32,
+              "width": 340,
+              "x": 20.454012500000005,
+              "y": 89.976
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if(abs({[default]mb_tank_level_setpoint} - {[default]tank_level}) \u003c\u003d 1.0, \"#34D399\", \"#34D3EE\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if(abs({[default]mb_tank_level_setpoint} - {[default]tank_level}) \u003c\u003d 1.0, \"AT SETPOINT\", if({[default]mb_tank_level_setpoint} \u003e {[default]tank_level}, \"FILLING — BELOW SETPOINT\", \"DRAINING — ABOVE SETPOINT\"))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "12px",
+                "fontWeight": 600,
+                "letterSpacing": "1.4px",
+                "lineHeight": "32px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "SetpointCard"
+        },
+        "position": {
+          "height": 136,
+          "width": 420,
+          "x": 28.134823455810547,
+          "y": 602.9861450195312
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#131C29",
+            "border": "1px solid #22314A",
+            "borderRadius": "10px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "CardTitle"
+            },
+            "position": {
+              "height": 18,
+              "width": 220,
+              "x": 20,
+              "y": 16
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "11px",
+                "fontWeight": 600,
+                "letterSpacing": "2.4px",
+                "lineHeight": "18px"
+              },
+              "text": "PUMP   2"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "RunPill"
+            },
+            "position": {
+              "height": 26,
+              "width": 120,
+              "x": 252,
+              "y": 12
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_running}, \"#10322A\", \"#1B2432\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.border": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_running}, \"1px solid #2C7A62\", \"1px solid #2C3E56\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_fault}, \"#F72627\",\r\n   if({[default]pump2_running}, \"#34D399\", \"#7A93AE\"))"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_fault}, \"FAULTED\",\r\n   if({[default]pump2_running}, \"RUNNING\", \"STOPPED\"))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "13px",
+                "fontSize": "11px",
+                "fontWeight": 700,
+                "letterSpacing": "1.6px",
+                "lineHeight": "24px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "InletPipe"
+            },
+            "position": {
+              "height": 16,
+              "width": 106,
+              "x": 20,
+              "y": 181
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_running}, \"#155E75\", \"#1B2938\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "3px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "OutletPipe"
+            },
+            "position": {
+              "height": 16,
+              "width": 106,
+              "x": 266,
+              "y": 181
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_running}, \"#155E75\", \"#1B2938\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "3px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "PumpRing"
+            },
+            "position": {
+              "height": 164,
+              "width": 164,
+              "x": 114,
+              "y": 107
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #1B2938",
+                "borderRadius": "82px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Impeller"
+                },
+                "position": {
+                  "height": 70,
+                  "width": 70,
+                  "x": 35,
+                  "y": 35
+                },
+                "propConfig": {
+                  "props.color": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({[default]pump2_running}, \"#34D399\", \"#526C89\")"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({[default]pump2_running}, \"pump-spin\", \"\")"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "material/settings"
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "PumpBody"
+            },
+            "position": {
+              "height": 140,
+              "width": 140,
+              "x": 126,
+              "y": 119
+            },
+            "propConfig": {
+              "props.style.border": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_running}, \"2px solid #2C7A62\", \"2px solid #2C3E56\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#0A121C",
+                "borderRadius": "70px"
+              }
+            },
+            "type": "ia.container.coord"
+          },
+          {
+            "meta": {
+              "name": "FlowLabel"
+            },
+            "position": {
+              "height": 14,
+              "width": 220,
+              "x": 20,
+              "y": 286
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "10px",
+                "letterSpacing": "2px",
+                "lineHeight": "14px"
+              },
+              "text": "DISCHARGE FLOW"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "FlowValue"
+            },
+            "position": {
+              "height": 54,
+              "width": 220,
+              "x": 20,
+              "y": 304
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({[default]pump2_flow}, \"0.0\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#E6EFFA",
+                "fontSize": "46px",
+                "fontWeight": 200,
+                "lineHeight": "54px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "FlowUnit"
+            },
+            "position": {
+              "height": 26,
+              "width": 90,
+              "x": 208,
+              "y": 330
+            },
+            "props": {
+              "style": {
+                "color": "#7A93AE",
+                "fontSize": "15px",
+                "lineHeight": "26px"
+              },
+              "text": "L/min"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "BarFill"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(max(0, min(100, {[default]pump2_flow} / 100 * 100)), \"0.##\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "background": "linear-gradient(90deg, #1E7FD4 0%, #34D3EE 100%)",
+                    "backgroundColor": "#34D3EE"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlowBar"
+            },
+            "position": {
+              "height": 10,
+              "width": 352,
+              "x": 20,
+              "y": 372
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#16212F",
+                "borderRadius": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "BarMin"
+            },
+            "position": {
+              "height": 14,
+              "width": 80,
+              "x": 20,
+              "y": 388
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "9px",
+                "lineHeight": "14px"
+              },
+              "text": "0"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "BarMax"
+            },
+            "position": {
+              "height": 14,
+              "width": 120,
+              "x": 252,
+              "y": 388
+            },
+            "propConfig": {
+              "props.text": {
+                "persistent": false
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "9px",
+                "lineHeight": "14px",
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "CardDivider"
+            },
+            "position": {
+              "height": 1,
+              "width": 352,
+              "x": 20,
+              "y": 414
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#1E2C40"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StatLabelState"
+            },
+            "position": {
+              "height": 14,
+              "width": 170,
+              "x": 20,
+              "y": 430
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "9px",
+                "letterSpacing": "1.6px",
+                "lineHeight": "14px"
+              },
+              "text": "PUMP STATE"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StatValueState"
+            },
+            "position": {
+              "height": 26,
+              "width": 170,
+              "x": 20,
+              "y": 448
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_fault}, \"#F72627\",\r\n   if({[default]pump2_running}, \"#34D399\", \"#7A93AE\"))"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump2_fault}, \"FAULTED\",\r\n   if({[default]pump2_running}, \"RUNNING\", \"STOPPED\"))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "17px",
+                "fontWeight": 400,
+                "lineHeight": "26px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StatLabelDuty"
+            },
+            "position": {
+              "height": 14,
+              "width": 170,
+              "x": 202,
+              "y": 430
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "9px",
+                "letterSpacing": "1.6px",
+                "lineHeight": "14px"
+              },
+              "text": "DUTY"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StatValueDuty"
+            },
+            "position": {
+              "height": 26,
+              "width": 170,
+              "x": 202,
+              "y": 448
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat(max(0, min(100, {[default]pump2_flow} / 100 * 100)), \"0\") + \" %\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#E6EFFA",
+                "fontSize": "17px",
+                "fontWeight": 400,
+                "lineHeight": "26px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "6Xw4zIaD",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "type": "open",
+                "viewPath": "PopupTester",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            }
+          }
+        },
+        "meta": {
+          "name": "PumpCard_2"
+        },
+        "position": {
+          "height": 496,
+          "width": 392,
+          "x": 860,
+          "y": 100
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#131C29",
+            "border": "1px solid #22314A",
+            "borderRadius": "10px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Dot"
+            },
+            "position": {
+              "height": 12,
+              "width": 12,
+              "x": 20,
+              "y": 22
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]tank_level} \u003e\u003d 90, \"#FBBF24\", \"#34D399\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "6px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Name"
+            },
+            "position": {
+              "height": 18,
+              "width": 99,
+              "x": 42,
+              "y": 19
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]tank_level} \u003e\u003d 90, \"#FCD34D\", \"#7A93AE\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "12px",
+                "fontWeight": 600,
+                "letterSpacing": "1.4px",
+                "lineHeight": "18px"
+              },
+              "text": "LEVEL HIGH"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "State"
+            },
+            "position": {
+              "height": 16,
+              "width": 104,
+              "x": 42,
+              "y": 41
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]tank_level} \u003e\u003d 90, \"#FBBF24\", \"#526C89\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]tank_level} \u003e\u003d 90, \"ALARM ACTIVE\", \"NORMAL\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "11px",
+                "letterSpacing": "1px",
+                "lineHeight": "16px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Detail"
+            },
+            "position": {
+              "height": 14,
+              "width": 140,
+              "x": 20,
+              "y": 72
+            },
+            "props": {
+              "style": {
+                "color": "#3E5670",
+                "fontSize": "10px",
+                "letterSpacing": "0.6px",
+                "lineHeight": "14px"
+              },
+              "text": "TRIP AT ≥ 90.0 %"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "AlarmLevelHigh"
+        },
+        "position": {
+          "height": 136,
+          "width": 193,
+          "x": 1058.99,
+          "y": 602.9878246688843
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]tank_level} \u003e\u003d 90, \"#1E1A10\", \"#131C29\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]tank_level} \u003e\u003d 90, \"1px solid #6B5210\", \"1px solid #22314A\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "borderRadius": "10px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Dot"
+            },
+            "position": {
+              "height": 12,
+              "width": 12,
+              "x": 20,
+              "y": 22
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]tank_level} \u003c\u003d 10, \"#FBBF24\", \"#34D399\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "6px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Name"
+            },
+            "position": {
+              "height": 18,
+              "width": 90,
+              "x": 42,
+              "y": 19
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]tank_level} \u003c\u003d 10, \"#FCD34D\", \"#7A93AE\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "12px",
+                "fontWeight": 600,
+                "letterSpacing": "1.4px",
+                "lineHeight": "18px"
+              },
+              "text": "LEVEL LOW"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "State"
+            },
+            "position": {
+              "height": 16,
+              "width": 96,
+              "x": 42,
+              "y": 41
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]tank_level} \u003c\u003d 10, \"#FBBF24\", \"#526C89\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]tank_level} \u003c\u003d 10, \"ALARM ACTIVE\", \"NORMAL\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "11px",
+                "letterSpacing": "1px",
+                "lineHeight": "16px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Detail"
+            },
+            "position": {
+              "height": 14,
+              "width": 144,
+              "x": 20,
+              "y": 72
+            },
+            "props": {
+              "style": {
+                "color": "#3E5670",
+                "fontSize": "10px",
+                "letterSpacing": "0.6px",
+                "lineHeight": "14px"
+              },
+              "text": "TRIP AT ≤ 10.0 %  ·  PUMP DRY-RUN RISK"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "AlarmLevelLow"
+        },
+        "position": {
+          "height": 136,
+          "width": 193,
+          "x": 859.54,
+          "y": 602.9878246688843
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]tank_level} \u003c\u003d 10, \"#1E1A10\", \"#131C29\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]tank_level} \u003c\u003d 10, \"1px solid #6B5210\", \"1px solid #22314A\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "borderRadius": "10px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "CardTitle"
+            },
+            "position": {
+              "height": 18,
+              "width": 220,
+              "x": 20,
+              "y": 16
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "11px",
+                "fontWeight": 600,
+                "letterSpacing": "2.4px",
+                "lineHeight": "18px"
+              },
+              "text": "PUMP   1"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "RunPill"
+            },
+            "position": {
+              "height": 26,
+              "width": 120,
+              "x": 252,
+              "y": 12
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_running}, \"#10322A\", \"#1B2432\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.border": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_running}, \"1px solid #2C7A62\", \"1px solid #2C3E56\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_fault}, \"#F72627\",\r\n   if({[default]pump1_running}, \"#34D399\", \"#7A93AE\"))"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_fault}, \"FAULTED\",\r\n   if({[default]pump1_running}, \"RUNNING\", \"STOPPED\"))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "13px",
+                "fontSize": "11px",
+                "fontWeight": 700,
+                "letterSpacing": "1.6px",
+                "lineHeight": "24px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "InletPipe"
+            },
+            "position": {
+              "height": 16,
+              "width": 106,
+              "x": 20,
+              "y": 181
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_running}, \"#155E75\", \"#1B2938\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "3px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "OutletPipe"
+            },
+            "position": {
+              "height": 16,
+              "width": 106,
+              "x": 266,
+              "y": 181
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_running}, \"#155E75\", \"#1B2938\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderRadius": "3px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "PumpRing"
+            },
+            "position": {
+              "height": 164,
+              "width": 164,
+              "x": 114,
+              "y": 107
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #1B2938",
+                "borderRadius": "82px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Impeller"
+                },
+                "position": {
+                  "height": 70,
+                  "width": 70,
+                  "x": 35,
+                  "y": 35
+                },
+                "propConfig": {
+                  "props.color": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({[default]pump1_running}, \"#34D399\", \"#526C89\")"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({[default]pump1_running}, \"pump-spin\", \"\")"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "material/settings"
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "PumpBody"
+            },
+            "position": {
+              "height": 140,
+              "width": 140,
+              "x": 126,
+              "y": 119
+            },
+            "propConfig": {
+              "props.style.border": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_running}, \"2px solid #2C7A62\", \"2px solid #2C3E56\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#0A121C",
+                "borderRadius": "70px"
+              }
+            },
+            "type": "ia.container.coord"
+          },
+          {
+            "meta": {
+              "name": "FlowLabel"
+            },
+            "position": {
+              "height": 14,
+              "width": 220,
+              "x": 20,
+              "y": 286
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "10px",
+                "letterSpacing": "2px",
+                "lineHeight": "14px"
+              },
+              "text": "DISCHARGE FLOW"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "FlowValue"
+            },
+            "position": {
+              "height": 54,
+              "width": 220,
+              "x": 20,
+              "y": 304
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({[default]pump1_flow}, \"0.0\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#E6EFFA",
+                "fontSize": "46px",
+                "fontWeight": 200,
+                "lineHeight": "54px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "FlowUnit"
+            },
+            "position": {
+              "height": 26,
+              "width": 90,
+              "x": 208,
+              "y": 330
+            },
+            "props": {
+              "style": {
+                "color": "#7A93AE",
+                "fontSize": "15px",
+                "lineHeight": "26px"
+              },
+              "text": "L/min"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "BarFill"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(max(0, min(100, {[default]pump1_flow} / 100 * 100)), \"0.##\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "background": "linear-gradient(90deg, #1E7FD4 0%, #34D3EE 100%)",
+                    "backgroundColor": "#34D3EE"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlowBar"
+            },
+            "position": {
+              "height": 10,
+              "width": 352,
+              "x": 20,
+              "y": 372
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#16212F",
+                "borderRadius": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "BarMin"
+            },
+            "position": {
+              "height": 14,
+              "width": 80,
+              "x": 20,
+              "y": 388
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "9px",
+                "lineHeight": "14px"
+              },
+              "text": "0"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "BarMax"
+            },
+            "position": {
+              "height": 14,
+              "width": 120,
+              "x": 252,
+              "y": 388
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "9px",
+                "lineHeight": "14px",
+                "textAlign": "right"
+              },
+              "text": "100 L/min  (RATED)"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "CardDivider"
+            },
+            "position": {
+              "height": 1,
+              "width": 352,
+              "x": 20,
+              "y": 414
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#1E2C40"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StatLabelState"
+            },
+            "position": {
+              "height": 14,
+              "width": 170,
+              "x": 20,
+              "y": 430
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "9px",
+                "letterSpacing": "1.6px",
+                "lineHeight": "14px"
+              },
+              "text": "PUMP STATE"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StatValueState"
+            },
+            "position": {
+              "height": 26,
+              "width": 170,
+              "x": 20,
+              "y": 448
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_fault}, \"#F72627\",\r\n   if({[default]pump1_running}, \"#34D399\", \"#7A93AE\"))"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]pump1_fault}, \"FAULTED\",\r\n   if({[default]pump1_running}, \"RUNNING\", \"STOPPED\"))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "17px",
+                "fontWeight": 400,
+                "lineHeight": "26px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StatLabelDuty"
+            },
+            "position": {
+              "height": 14,
+              "width": 170,
+              "x": 202,
+              "y": 430
+            },
+            "props": {
+              "style": {
+                "color": "#526C89",
+                "fontSize": "9px",
+                "letterSpacing": "1.6px",
+                "lineHeight": "14px"
+              },
+              "text": "DUTY"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StatValueDuty"
+            },
+            "position": {
+              "height": 26,
+              "width": 170,
+              "x": 202,
+              "y": 448
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat(max(0, min(100, {[default]pump1_flow} / 100 * 100)), \"0\") + \" %\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#E6EFFA",
+                "fontSize": "17px",
+                "fontWeight": 400,
+                "lineHeight": "26px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "PumpCard_1"
+        },
+        "position": {
+          "height": 496,
+          "width": 392,
+          "x": 457,
+          "y": 99.99331665039062
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#131C29",
+            "border": "1px solid #22314A",
+            "borderRadius": "10px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "f_QamNqK",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "type": "open",
+                "viewPath": "PopupTester",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            }
+          }
+        },
+        "meta": {
+          "name": "TestingButton"
+        },
+        "position": {
+          "height": 34,
+          "rotate": {
+            "anchor": "35% 50%"
+          },
+          "width": 80,
+          "x": 902.38,
+          "y": 20.998046875
+        },
+        "props": {
+          "text": "Testing"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#0B1119"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

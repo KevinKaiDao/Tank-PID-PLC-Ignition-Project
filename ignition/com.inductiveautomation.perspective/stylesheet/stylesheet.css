@@ -1,0 +1,11 @@
+/* Direct stylesheet authoring is an advanced feature. Knowledge of CSS required.*/
+@keyframes pump-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.pump-spin,
+.psc-pump-spin {
+    animation: pump-spin 1.6s linear infinite;
+    transform-origin: 50% 50%;
+}
