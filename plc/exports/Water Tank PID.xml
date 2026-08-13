@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 3" creationDateTime="2026-08-12T21:10:48.2990045" />
+  <contentHeader name="Water Tank PID.project" modificationDateTime="2026-08-12T21:07:21.3803832">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="tank_level">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="50.0" />
+              </initialValue>
+            </variable>
+            <variable name="tank_inflow">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="tank_outflow">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="2.0" />
+              </initialValue>
+            </variable>
+            <variable name="setpoint">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="60.0" />
+              </initialValue>
+            </variable>
+            <variable name="pid_output">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="pump_on">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="pid">
+              <type>
+                <derived name="PID" />
+              </type>
+            </variable>
+            <variable name="pid_kp">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="pid_tn">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="5.0" />
+              </initialValue>
+            </variable>
+            <variable name="pid_tv">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="pid_limited">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="mb_tank_level">
+              <type>
+                <WORD />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> tank level x10, e.g. 600 = 60.0% </xhtml>
+              </documentation>
+            </variable>
+            <variable name="mb_setpoint">
+              <type>
+                <WORD />
+              </type>
+              <initialValue>
+                <simpleValue value="600" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> setpoint x10, written by SCADA </xhtml>
+              </documentation>
+            </variable>
+            <variable name="mb_pump_flow">
+              <type>
+                <WORD />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pump output x10 </xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">(* Retrieves Modbus Setpoint from ModBus comm *)
+setpoint := WORD_TO_REAL(mb_setpoint) / 10.0;
+
+(* ===== TANK LEVEL DYNAMICS ===== *)
+(* Update tank level based on net inflow *)
+tank_level := tank_level + (tank_inflow - tank_outflow) * 0.01;
+
+pid(
+	ACTUAL := tank_level,
+	SET_POINT := setpoint,
+	KP := pid_kp,
+	TN := pid_tn,
+	TV := pid_tv,
+	Y_OFFSET := 0.0,
+	Y_MIN := 0.0,
+	Y_MAX := 10.0,
+	MANUAL := FALSE,
+	RESET := FALSE,
+	Y =&gt; pid_output,
+	LIMITS_ACTIVE =&gt; pid_limited
+);
+
+(* Set tank inflow(pump) to whatever the PID commmands *)
+tank_inflow := pid_output;
+
+(* Deteremines of pump is on or not &lt;0.5 *)
+pump_on := tank_inflow &gt;= 0.5;
+
+(* Updates ModBus points *)
+mb_tank_level := REAL_TO_WORD(tank_level * 10.0);
+mb_pump_flow := REAL_TO_WORD(tank_inflow * 10.0);</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>afb29ca8-48b3-4469-9b5e-a9cfe2cb9228</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="PLC_PRG" ObjectId="afb29ca8-48b3-4469-9b5e-a9cfe2cb9228" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

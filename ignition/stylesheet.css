@@ -1,0 +1,59 @@
+/* ------------------------------------------------------------------
+   Water Tank PID — Perspective project stylesheet
+   Paste into: Designer -> Project Browser -> Perspective -> Stylesheet
+   (or drop this file at the project's perspective/stylesheet.css resource)
+
+   The HMI works without this file; it only adds the spinning impeller
+   and a couple of dark-theme polish touches.
+   ------------------------------------------------------------------ */
+
+/* Impeller rotation. The Impeller icon inside PumpCard binds
+   props.style.classes to  if({[default]pump_running}, "pump-spin", "")
+   so the icon spins only while the pump is actually running.          */
+@keyframes pump-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* Perspective renders the contents of props.style.classes onto the DOM
+   element with a "psc-" prefix, so a class named "pump-spin" arrives as
+   class="psc-pump-spin". Both selectors are listed because the unprefixed
+   form is what you get if you ever set the class from custom markup or a
+   raw style, and matching both costs nothing. */
+.pump-spin,
+.psc-pump-spin {
+    animation: pump-spin 1.6s linear infinite;
+    transform-origin: 50% 50%;
+}
+
+/* Optional: slow the impeller down / speed it up to taste by changing
+   1.6s above. Roughly 1.6s per revolution reads as "running" without
+   being distracting on a wall display. */
+
+/* Dark scrollbars so the page doesn't flash a white gutter if the
+   browser window is smaller than the 1280x768 view. */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B1119;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #22314A;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2C3E56;
+}
+
+/* Numeric entry: kill the default focus ring and use the accent colour
+   so the setpoint field matches the rest of the screen when selected. */
+.ia_numericEntryField:focus-within,
+.ia_inputField:focus-within {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(52, 211, 238, 0.35);
+}

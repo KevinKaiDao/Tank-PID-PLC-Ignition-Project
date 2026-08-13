@@ -1,0 +1,69 @@
+{
+  "name": "",
+  "tagType": "Provider",
+  "tags": [
+    {
+      "name": "tank_level",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Float8",
+      "opcServer": "CODESYS OPC UA",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.GVL_Tank.rTankLevel",
+      "engUnit": "%",
+      "engLow": 0.0,
+      "engHigh": 100.0,
+      "formatString": "#,##0.0",
+      "tooltip": "Process variable. Measured tank level, 0-100 % of full.",
+      "documentation": "PV for the PID loop. Scaled in the PLC so the HMI never has to know the tank geometry."
+    },
+    {
+      "name": "setpoint",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Float8",
+      "opcServer": "CODESYS OPC UA",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.GVL_Tank.rSetpoint",
+      "engUnit": "%",
+      "engLow": 0.0,
+      "engHigh": 100.0,
+      "formatString": "#,##0.0",
+      "readOnly": false,
+      "tooltip": "Operator-entered level setpoint, 0-100 %. Written from the HMI.",
+      "documentation": "The CODESYS variable must be declared VAR_GLOBAL (not VAR_GLOBAL CONSTANT) and the OPC UA symbol set must grant Read/Write, or the HMI write will be rejected."
+    },
+    {
+      "name": "pump_flow",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Float8",
+      "opcServer": "CODESYS OPC UA",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.GVL_Tank.rPumpFlow",
+      "engUnit": "L/min",
+      "engLow": 0.0,
+      "engHigh": 100.0,
+      "formatString": "#,##0.0",
+      "tooltip": "Pump discharge flow in litres per minute.",
+      "documentation": "Displayed as a value and as a bar scaled 0-100 L/min. If your rated flow is not 100 L/min, edit the two DUTY/bar expressions in the PumpCard (see README)."
+    },
+    {
+      "name": "pump_running",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Boolean",
+      "opcServer": "CODESYS OPC UA",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.GVL_Tank.xPumpRunning",
+      "tooltip": "TRUE while the pump is commanded on. Drives the impeller animation and the RUNNING pill.",
+      "documentation": "In the PLC, derive this from the motor run feedback if you have one, otherwise from (rPumpFlow > 0.5)."
+    },
+    {
+      "name": "pump_fault",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Boolean",
+      "opcServer": "CODESYS OPC UA",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.GVL_Tank.xPumpFault",
+      "tooltip": "Latched pump / VFD fault. Drives the red PUMP FAULT tile in the alarm strip.",
+      "documentation": "If you have not modelled a fault in CODESYS yet, change this tag to a Memory tag so the tile shows HEALTHY instead of going bad-quality."
+    }
+  ]
+}

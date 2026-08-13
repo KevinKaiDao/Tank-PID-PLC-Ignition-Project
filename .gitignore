@@ -1,0 +1,26 @@
+# CODESYS
+*.bak
+*.~u
+*.opt
+*.project.~*
+_*.opt
+compileinfo/
+PlcLogic/
+*.compileinfo
+*.precompileinfo
+*.precompilecache
+
+# Ignition Designer / gateway local artifacts
+.ignition/
+*.gwbk
+*.proj
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
